@@ -76,12 +76,13 @@
         }
     </style>
 
-    <!-- Dark Mode Init Script -->
+    <!-- Dark Mode Init Script (Defaults to Dark) -->
     <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
+        // Check if user has explicitly chosen light mode, otherwise default to dark
+        if (localStorage.theme === 'light') {
             document.documentElement.classList.remove('dark')
+        } else {
+            document.documentElement.classList.add('dark')
         }
     </script>
 </head>
@@ -113,12 +114,9 @@
                     <a href="#projects"
                         class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
                             class="text-green-600 dark:text-green-400 opacity-50">02.</span> Projects</a>
-                    <a href="#skills"
-                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
-                            class="text-green-600 dark:text-green-400 opacity-50">03.</span> Skills</a>
                     <a href="cv.pdf" target="_blank"
                         class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
-                            class="text-green-600 dark:text-green-400 opacity-50">04.</span> CV</a>
+                            class="text-green-600 dark:text-green-400 opacity-50">03.</span> CV</a>
 
                     <!-- Theme Toggle Button -->
                     <button id="theme-toggle"
@@ -157,12 +155,9 @@
                 <a href="#projects"
                     class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
                         class="text-green-600 dark:text-green-400">02.</span> /projects</a>
-                <a href="#skills"
-                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
-                        class="text-green-600 dark:text-green-400">03.</span> /skills</a>
                 <a href="cv.pdf" target="_blank"
                     class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
-                        class="text-green-600 dark:text-green-400">04.</span> /cv.pdf</a>
+                        class="text-green-600 dark:text-green-400">03.</span> /cv.pdf</a>
             </div>
         </div>
     </nav>
@@ -225,8 +220,8 @@
                 </div>
             </div>
 
-            <!-- Image Frame -->
-            <div class="hidden md:block flex-1 relative">
+            <!-- Image Frame (Visible on Mobile) -->
+            <div class="flex-1 relative w-full mt-10 md:mt-0">
                 <!-- Decorative terminal dots -->
                 <div
                     class="absolute -top-6 -right-6 w-full h-full border-2 border-dashed border-gray-200 dark:border-slate-800 rounded-lg z-0">
@@ -480,7 +475,8 @@
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="py-20 bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
+    <section id="education"
+        class="py-20 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold mb-12 flex items-center">
                 <span class="text-green-600 dark:text-green-400 mr-4">03.</span>
@@ -489,7 +485,7 @@
             </h2>
             <div class="space-y-6">
                 <!-- Edu Item -->
-                <div class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800">
+                <div class="bg-gray-50 dark:bg-slate-800 p-6 rounded border border-gray-200 dark:border-slate-700">
                     <div class="flex flex-col md:flex-row md:items-center justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-gray-900 dark:text-white">PhD in Computer Science</h3>
@@ -500,7 +496,7 @@
                     </div>
                 </div>
                 <!-- Edu Item -->
-                <div class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800">
+                <div class="bg-gray-50 dark:bg-slate-800 p-6 rounded border border-gray-200 dark:border-slate-700">
                     <div class="flex flex-col md:flex-row md:items-center justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-gray-900 dark:text-white">Bachelor's in Computer
@@ -517,9 +513,9 @@
 
     <!-- Contact Section -->
     <section id="contact"
-        class="py-20 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        class="py-20 bg-gray-50 dark:bg-slate-950 border-t border-gray-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-green-600 dark:text-green-400 font-mono text-sm mb-4">05. What's Next?</p>
+            <p class="text-green-600 dark:text-green-400 font-mono text-sm mb-4">04. What's Next?</p>
             <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-6">Get In Touch</h2>
             <p class="text-lg text-gray-600 dark:text-slate-400 mb-8 max-w-xl mx-auto">
                 I'm always open to discussing new opportunities, collaborations on distributed systems research, or just
@@ -534,7 +530,7 @@
 
     <!-- Footer -->
     <footer
-        class="bg-gray-50 dark:bg-slate-950 py-6 border-t border-gray-200 dark:border-slate-800 text-center transition-colors duration-300">
+        class="bg-white dark:bg-slate-900 py-6 border-t border-gray-200 dark:border-slate-800 text-center transition-colors duration-300">
         <div class="font-mono text-xs text-gray-500 dark:text-slate-500">
             <p>Designed & Built by Kushal Subedi</p>
             <div class="flex justify-center space-x-4 mt-2">
