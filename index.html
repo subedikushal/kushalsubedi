@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kushal Subedi_</title>
+    <meta name="description"
+        content="Portfolio of Kushal Subedi, a Data Engineer and Researcher specializing in distributed systems and AI.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configure Tailwind for Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        // Custom terminal colors
+                        terminal: {
+                            bg: '#0f172a', // Slate 900
+                            green: '#22c55e', // Green 500
+                            cyan: '#06b6d4', // Cyan 500
+                            purple: '#8b5cf6', // Violet 500
+                            comment: '#64748b', // Slate 500
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <!-- Dark Mode Init Script -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-slate-950 dark:text-slate-200 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav
+        class="fixed w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm z-50 border-b border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-green-600 dark:text-green-400 font-bold text-lg mr-1">&gt;</span>
+                    <a href="#"
+                        class="text-lg font-bold text-gray-900 dark:text-white tracking-tight hover:text-green-600 dark:hover:text-green-400 transition-colors">
+                        ks.sh
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about"
+                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
+                            class="text-green-600 dark:text-green-400 opacity-50">00.</span> About</a>
+                    <a href="#experience"
+                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
+                            class="text-green-600 dark:text-green-400 opacity-50">01.</span> Experience</a>
+                    <a href="#projects"
+                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
+                            class="text-green-600 dark:text-green-400 opacity-50">02.</span> Projects</a>
+                    <a href="#skills"
+                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
+                            class="text-green-600 dark:text-green-400 opacity-50">03.</span> Skills</a>
+                    <a href="cv.pdf" target="_blank"
+                        class="text-sm font-medium hover:text-green-600 dark:hover:text-green-400 transition-colors"><span
+                            class="text-green-600 dark:text-green-400 opacity-50">04.</span> CV</a>
+
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <!-- Mobile Theme Toggle -->
+                    <button id="theme-toggle-mobile"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn"
+                        class="text-gray-600 dark:text-slate-300 hover:text-green-600 dark:hover:text-green-400 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#about"
+                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
+                        class="text-green-600 dark:text-green-400">00.</span> /about</a>
+                <a href="#experience"
+                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
+                        class="text-green-600 dark:text-green-400">01.</span> /experience</a>
+                <a href="#projects"
+                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
+                        class="text-green-600 dark:text-green-400">02.</span> /projects</a>
+                <a href="#skills"
+                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
+                        class="text-green-600 dark:text-green-400">03.</span> /skills</a>
+                <a href="resume.pdf" target="_blank"
+                    class="block px-3 py-2 text-base font-medium hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-green-600 dark:hover:text-green-400 rounded-md"><span
+                        class="text-green-600 dark:text-green-400">04.</span> /resume.pdf</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="about" class="pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 text-left">
+                <!-- Terminal Prompt Look -->
+                <div class="mb-6 font-mono text-sm md:text-base">
+                    <p class="text-green-600 dark:text-green-400">
+                        <span class="text-blue-600 dark:text-blue-400">guest@portfolio</span>:<span
+                            class="text-purple-600 dark:text-purple-400">~</span>$ ./welcome.sh
+                    </p>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+                    Kushal Subedi<span class="text-green-600 dark:text-green-400 cursor-blink">_</span>
+                </h1>
+                <h2 class="text-xl md:text-2xl text-gray-600 dark:text-slate-400 mb-6">
+                    Data Engineer & Researcher.
+                </h2>
+
+                <div class="bg-gray-100 dark:bg-slate-800/50 p-4 rounded-lg border-l-4 border-green-500 mb-8 max-w-2xl">
+                    <p class="text-gray-700 dark:text-slate-300 leading-relaxed font-light">
+                        <span class="text-gray-400 dark:text-slate-500 select-none">// Current Status</span><br>
+                        Specializing in real-time distributed systems, Multi-Agent Systems, and blockchain analytics.
+                        PhD Student @ KSU.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#projects"
+                        class="group inline-flex items-center justify-center px-6 py-3 border border-gray-900 dark:border-white text-base font-medium rounded hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+                        git checkout projects
+                        <i data-lucide="arrow-right"
+                            class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                    <a href="resume.pdf" target="_blank"
+                        class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-slate-700 text-base font-medium rounded text-gray-700 dark:text-slate-300 hover:border-green-500 hover:text-green-600 dark:hover:border-green-400 dark:hover:text-green-400 transition-all bg-white dark:bg-slate-900">
+                        <i data-lucide="file-text" class="mr-2 w-4 h-4"></i>
+                        cat resume.pdf
+                    </a>
+
+                    <a href="mailto:kushalsubedi2@gmail.com"
+                        class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-slate-700 text-base font-medium rounded text-gray-700 dark:text-slate-300 hover:border-green-500 hover:text-green-600 dark:hover:border-green-400 dark:hover:text-green-400 transition-all bg-white dark:bg-slate-900">
+                        <i data-lucide="mail" class="mr-2 w-4 h-4"></i>
+                        contact_me()
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center space-x-6 text-gray-400">
+                    <a href="#" class="hover:text-gray-900 dark:hover:text-white transition-colors"><i
+                            data-lucide="github" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i
+                            data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-400 dark:hover:text-blue-300 transition-colors"><i
+                            data-lucide="twitter" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+
+            <!-- Image Frame -->
+            <div class="hidden md:block flex-1 relative">
+                <!-- Decorative terminal dots -->
+                <div
+                    class="absolute -top-6 -right-6 w-full h-full border-2 border-dashed border-gray-200 dark:border-slate-800 rounded-lg z-0">
+                </div>
+
+                <div
+                    class="relative bg-white dark:bg-slate-800 p-1 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-700 z-10">
+                    <!-- Browser/Terminal Header -->
+                    <div
+                        class="bg-gray-100 dark:bg-slate-900 px-3 py-2 rounded-t-lg border-b border-gray-200 dark:border-slate-700 flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <div class="ml-2 text-xs text-gray-400 font-mono">profile.jpeg</div>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-900 overflow-hidden relative">
+                        <!-- 
+                            Uses w-full h-auto to ensure image is not cropped.
+                            Requires profile.jpeg in the same folder.
+                         -->
+                        <img src="profile.jpeg" alt="Kushal Subedi"
+                            class="w-full h-auto grayscale hover:grayscale-0 transition-all duration-500 block">
+                        <!-- Code overlay effect -->
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-gray-900/50 to-transparent opacity-50 pointer-events-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experience Section -->
+    <section id="experience"
+        class="py-20 bg-white dark:bg-slate-900 border-y border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 flex items-center">
+                <span class="text-green-600 dark:text-green-400 mr-4">01.</span>
+                Experience
+                <span class="hidden md:block ml-4 h-px w-64 bg-gray-200 dark:bg-slate-700"></span>
+            </h2>
+
+            <div class="relative border-l border-gray-200 dark:border-slate-700 ml-3 space-y-12">
+
+                <!-- Role 1 -->
+                <div class="relative pl-8 sm:pl-12 group">
+                    <div
+                        class="absolute -left-[5px] top-2 bg-gray-200 dark:bg-slate-700 w-2.5 h-2.5 rounded-full group-hover:bg-green-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Graduate Research Assistant</h3>
+                        <span class="text-sm font-medium text-green-600 dark:text-green-400 font-mono mt-1 sm:mt-0">Jan
+                            2026 - Present</span>
+                    </div>
+                    <div class="text-purple-600 dark:text-purple-400 font-medium mb-4 text-sm">@ Kennesaw State
+                        University, CCSE</div>
+                    <ul class="list-none ml-0 space-y-3 text-gray-600 dark:text-slate-400">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Conducting research in Distributed Artificial Intelligence (DAI) and Multi-Agent Systems
+                            (MAS).
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Designing multi-agent frameworks for automated software quality assurance and code review.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative pl-8 sm:pl-12 group">
+                    <div
+                        class="absolute -left-[5px] top-2 bg-gray-200 dark:bg-slate-700 w-2.5 h-2.5 rounded-full group-hover:bg-green-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Data Engineer</h3>
+                        <span class="text-sm font-medium text-gray-500 dark:text-slate-500 font-mono mt-1 sm:mt-0">Feb
+                            2025 - Dec 2025</span>
+                    </div>
+                    <div class="text-purple-600 dark:text-purple-400 font-medium mb-4 text-sm">@ 108 Capital Pvt. Ltd.
+                    </div>
+                    <ul class="list-none ml-0 space-y-3 text-gray-600 dark:text-slate-400">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Architected Kappa Architecture pipelines (Kafka, Flink) processing 10+ TB of blockchain
+                            data.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Optimized StarRocks OLAP cluster for 10x query performance.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Implemented modular SQL pipelines using dbt Core and Great Expectations.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative pl-8 sm:pl-12 group">
+                    <div
+                        class="absolute -left-[5px] top-2 bg-gray-200 dark:bg-slate-700 w-2.5 h-2.5 rounded-full group-hover:bg-green-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Associate MLOps Engineer</h3>
+                        <span class="text-sm font-medium text-gray-500 dark:text-slate-500 font-mono mt-1 sm:mt-0">Feb
+                            2024 - Feb 2025</span>
+                    </div>
+                    <div class="text-purple-600 dark:text-purple-400 font-medium mb-4 text-sm">@ TAI Inc.</div>
+                    <ul class="list-none ml-0 space-y-3 text-gray-600 dark:text-slate-400">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Integrated LLM capabilities for semantic extraction accuracy.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 mt-1">▹</span>
+                            Designed automated Jenkins pipelines and custom shell scripts.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 flex items-center">
+                <span class="text-green-600 dark:text-green-400 mr-4">02.</span>
+                Featured Projects
+                <span class="hidden md:block ml-4 h-px w-64 bg-gray-200 dark:bg-slate-700"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Project Card 1 -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800 hover:border-green-500 dark:hover:border-green-500 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="text-purple-600 dark:text-purple-400 text-4xl">
+                            <i data-lucide="folder" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="text-gray-500 hover:text-green-600 dark:text-slate-400 dark:hover:text-green-400"><i
+                                    data-lucide="github" class="w-5 h-5"></i></a>
+                            <a href="#"
+                                class="text-gray-500 hover:text-green-600 dark:text-slate-400 dark:hover:text-green-400"><i
+                                    data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                        Multi-modal AI Chatbot (RAG)</h3>
+                    <p class="text-gray-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Architected a multi-modal chatbot leveraging GPT-4 and DALL-E 3. Implemented a production-grade
+                        RAG pipeline using FAISS (10K+ embeddings), improving contextual accuracy by 40%.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs font-mono text-gray-500 dark:text-slate-500">
+                        <span>LangChain</span>
+                        <span>FAISS</span>
+                        <span>Docker</span>
+                        <span>Streamlit</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800 hover:border-green-500 dark:hover:border-green-500 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="text-purple-600 dark:text-purple-400 text-4xl">
+                            <i data-lucide="video" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="text-gray-500 hover:text-green-600 dark:text-slate-400 dark:hover:text-green-400"><i
+                                    data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                        Videolize: Script-to-Video</h3>
+                    <p class="text-gray-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Winner (GenAI Category) at Hack-A-Week 2023. Pipeline converting text to video using diffusion
+                        models (SDXL) and SLERP interpolation for smooth transitions.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs font-mono text-gray-500 dark:text-slate-500">
+                        <span>SDXL</span>
+                        <span>Gemini API</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800 hover:border-green-500 dark:hover:border-green-500 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="text-purple-600 dark:text-purple-400 text-4xl">
+                            <i data-lucide="gamepad-2" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="text-gray-500 hover:text-green-600 dark:text-slate-400 dark:hover:text-green-400"><i
+                                    data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                        Smartbot: 29 Card Game Agent</h3>
+                    <p class="text-gray-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Winner of Smart Bots Coding Challenge 2023. Information Set MCTS agent handling imperfect
+                        information, utilizing Go routines for 10K+ parallel simulations.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs font-mono text-gray-500 dark:text-slate-500">
+                        <span>Go</span>
+                        <span>RL</span>
+                        <span>MCTS</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800 hover:border-green-500 dark:hover:border-green-500 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="text-purple-600 dark:text-purple-400 text-4xl">
+                            <i data-lucide="image" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="text-gray-500 hover:text-green-600 dark:text-slate-400 dark:hover:text-green-400"><i
+                                    data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                        Image Inpainting with U-Net</h3>
+                    <p class="text-gray-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Implemented U-Net architecture with partial convolution layers on 50K+ images. Achieved 28.5 dB
+                        PSNR and deployed as a scalable RESTful API.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs font-mono text-gray-500 dark:text-slate-500">
+                        <span>PyTorch</span>
+                        <span>OpenCV</span>
+                        <span>Azure</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills"
+        class="py-20 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 flex items-center">
+                <span class="text-green-600 dark:text-green-400 mr-4">03.</span>
+                Technical Skills
+                <span class="hidden md:block ml-4 h-px w-64 bg-gray-200 dark:bg-slate-700"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Skill Group -->
+                <div class="bg-gray-50 dark:bg-slate-800 p-5 rounded font-mono text-sm">
+                    <h3 class="text-green-600 dark:text-green-400 font-bold mb-4">00. Languages</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-slate-300">
+                        <li>Python</li>
+                        <li>Go</li>
+                        <li>SQL</li>
+                        <li>Bash</li>
+                        <li>Kotlin</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 p-5 rounded font-mono text-sm">
+                    <h3 class="text-green-600 dark:text-green-400 font-bold mb-4">01. Data Engineering</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-slate-300">
+                        <li>Apache Kafka</li>
+                        <li>Apache Flink</li>
+                        <li>Spark</li>
+                        <li>DBT & Airflow</li>
+                        <li>Redis Streams</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 p-5 rounded font-mono text-sm">
+                    <h3 class="text-green-600 dark:text-green-400 font-bold mb-4">02. AI / ML</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-slate-300">
+                        <li>PyTorch & TensorFlow</li>
+                        <li>LangChain</li>
+                        <li>MLflow</li>
+                        <li>LlamaIndex</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 p-5 rounded font-mono text-sm">
+                    <h3 class="text-green-600 dark:text-green-400 font-bold mb-4">03. Infrastructure</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-slate-300">
+                        <li>Docker & K8s</li>
+                        <li>GitOps</li>
+                        <li>Jenkins</li>
+                        <li>GitHub Actions</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-slate-800 p-5 rounded font-mono text-sm">
+                    <h3 class="text-green-600 dark:text-green-400 font-bold mb-4">04. Databases</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-slate-300">
+                        <li>PostgreSQL</li>
+                        <li>Neo4j (Graph)</li>
+                        <li>StarRocks</li>
+                        <li>FAISS (Vector)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 flex items-center">
+                <span class="text-green-600 dark:text-green-400 mr-4">04.</span>
+                Education
+                <span class="hidden md:block ml-4 h-px w-64 bg-gray-200 dark:bg-slate-700"></span>
+            </h2>
+            <div class="space-y-6">
+                <!-- Edu Item -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">PhD in Computer Science</h3>
+                            <p class="text-green-600 dark:text-green-400 text-sm">Kennesaw State University</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 text-gray-500 dark:text-slate-500 font-mono text-sm">Jan 2026 -
+                            Present</span>
+                    </div>
+                </div>
+                <!-- Edu Item -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded border border-gray-200 dark:border-slate-800">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Bachelor's in Computer
+                                Engineering</h3>
+                            <p class="text-green-600 dark:text-green-400 text-sm">Tribhuwan University</p>
+                            <p class="text-gray-500 dark:text-slate-500 text-xs mt-1">GPA: 3.84</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 text-gray-500 dark:text-slate-500 font-mono text-sm">2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact"
+        class="py-20 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-green-600 dark:text-green-400 font-mono text-sm mb-4">05. What's Next?</p>
+            <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-6">Get In Touch</h2>
+            <p class="text-lg text-gray-600 dark:text-slate-400 mb-8 max-w-xl mx-auto">
+                I'm always open to discussing new opportunities, collaborations on distributed systems research, or just
+                having a chat about AI.
+            </p>
+            <a href="mailto:kushalsubedi2@gmail.com"
+                class="inline-flex items-center justify-center px-8 py-4 border border-green-600 text-green-600 dark:text-green-400 hover:bg-green-600/10 rounded font-mono text-sm transition-colors">
+                Say Hello
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-gray-50 dark:bg-slate-950 py-6 border-t border-gray-200 dark:border-slate-800 text-center transition-colors duration-300">
+        <div class="font-mono text-xs text-gray-500 dark:text-slate-500">
+            <p>Designed & Built by Kushal Subedi</p>
+            <div class="flex justify-center space-x-4 mt-2">
+                <span><i data-lucide="star" class="w-3 h-3 inline"></i> Star</span>
+                <span><i data-lucide="git-fork" class="w-3 h-3 inline"></i> Fork</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>
