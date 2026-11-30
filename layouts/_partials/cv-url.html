@@ -1,0 +1,4 @@
+{{- /* Link to the CV with a short content hash, so caches (Cloudflare, browsers) never serve an old copy. */ -}}
+{{- $file := hugo.Data.cv.cv -}}
+{{- $hash := substr (os.ReadFile (path.Join "static" $file) | md5) 0 8 -}}
+{{- printf "%s?v=%s" ($file | relURL) $hash -}}

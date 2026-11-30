@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $cv := hugo.Data.cv }}
-{{ $pdf := $cv.cv | relURL }}
+{{ $pdf := partial "cv-url.html" . }}
 <div class="cv-actions">
   <a class="btn" href="{{ $pdf }}" download>Download PDF</a>
   <a class="btn ghost" href="{{ $pdf }}" target="_blank" rel="noopener">Open in new tab</a>

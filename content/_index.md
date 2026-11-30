@@ -2,7 +2,7 @@
 title: "Namaste!"
 
 # Highlighted notice above Research interests on the home page. Delete these lines to hide it.
-notice: "**Actively looking for internship opportunities for Summer 2027.** Feel free to [get in touch](mailto:kushalsubedi2@gmail.com) or [download my CV](/cv.pdf)."
+notice: "**Actively looking for internship opportunities for Summer 2027.** Feel free to [get in touch](mailto:kushalsubedi2@gmail.com) or see [my CV](/cv/)."
 
 interests:
   - name: Automated Software Maintenance
