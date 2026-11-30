@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $cv := hugo.Data.cv }}
+<ul class="entries">
+  {{ range $cv.publications }}
+  <li class="entry">
+    <p class="entry-title">{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</p>
+    <p class="entry-meta">{{ .authors | markdownify }}</p>
+    <p class="entry-meta muted">{{ .venue }}, {{ .year }}</p>
+    {{ with .summary }}<p class="entry-text">{{ . }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

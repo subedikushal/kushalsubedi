@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $cv := hugo.Data.cv }}
+<h2>Work</h2>
+<ul class="entries">
+  {{ range $cv.experience }}
+  <li class="entry">
+    <p class="entry-title">{{ .role }}</p>
+    <p class="entry-meta"><strong>{{ .org }}</strong>, {{ .location }} <span class="muted">· {{ .dates }}</span></p>
+    <ul class="bullets">
+      {{ range .points }}<li>{{ . | markdownify }}</li>{{ end }}
+    </ul>
+  </li>
+  {{ end }}
+</ul>
+
+<h2>Education</h2>
+<ul class="entries">
+  {{ range $cv.education }}
+  <li class="entry">
+    <p class="entry-title">{{ .degree }}</p>
+    <p class="entry-meta"><strong>{{ .school }}</strong> <span class="muted">· {{ .dates }}</span></p>
+  </li>
+  {{ end }}
+</ul>
+
+<h2>Skills</h2>
+<dl class="skills">
+  {{ range $cv.skills }}<dt>{{ .group }}</dt><dd>{{ .items }}</dd>{{ end }}
+</dl>
+{{ end }}

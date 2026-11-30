@@ -1,0 +1,101 @@
+# All the content on the site comes from this file.
+# Edit it, push to main, and GitHub Actions rebuilds the site.
+# The About me text lives in content/_index.md.
+# Text fields accept **bold**, *italic* and [links](https://example.com) (Markdown).
+
+name: Kushal Subedi
+role: PhD Student
+affiliation:
+  - Computer Science
+  - Kennesaw State University
+location: Kennesaw, GA
+photo: profile.jpeg
+cv: cv.pdf
+email: kushalsubedi2@gmail.com
+
+# Sidebar links. icon: one of github, linkedin, googlescholar, mail, cv
+links:
+  - label: Email
+    url: mailto:kushalsubedi2@gmail.com
+    icon: mail
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=QZrBjiYAAAAJ&hl=en
+    icon: googlescholar
+  - label: GitHub
+    url: https://github.com/subedikushal
+    icon: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/subedikushal/
+    icon: linkedin
+
+publications:
+  - authors: "**K. Subedi**"
+    title: "From Smell Detection to Remediation: Operationalizing Expert Software Maintenance Knowledge in AI-Assisted Workflows"
+    venue: IEEE International Conference on Software Maintenance and Evolution (ICSME)
+    year: 2026
+    url: ""
+
+experience:
+  - org: Kennesaw State University
+    role: Graduate Research Assistant
+    location: Marietta, GA
+    dates: Jan 2026 – Present
+    points:
+      - Researching how expert software engineering knowledge can be encoded into AI agents for software maintenance and evolution.
+      - Designing multi-agent frameworks in which expert agents collaborate on code anti-pattern detection and automated refactoring.
+
+  - org: 108 Capital Pte. Ltd.
+    role: Data Engineer
+    location: Singapore
+    dates: Feb 2025 – Dec 2025
+    points:
+      - Architected pipelines processing **10+ TB** of Solana blockchain data at **50k TPS** with self-hosted Kafka and Flink and exactly-once semantics.
+      - Engineered historical ingestion with Subsquid and tuned StarRocks OLAP for **10x faster queries**.
+      - Built fault-tolerant real-time infrastructure with gRPC and Redis Streams, with **99.99% uptime** and zero data loss.
+      - Cut raw block parsing latency by **75%** with Benthos transformation layers and custom Go plugins.
+      - Implemented modular dbt Core pipelines with automated tests, saving **10+ engineering hours weekly**.
+      - Cut incident MTTR from **4 hours to 45 minutes** by managing infrastructure with Docker Swarm and GitOps.
+
+  - org: TAI Inc.
+    role: Associate MLOps Engineer
+    location: Kathmandu, Nepal
+    dates: Feb 2024 – Feb 2025
+    points:
+      - Engineered RAG-based document relation analyzers with GPT-4, reaching **85%+ accuracy** on unstructured text.
+      - Optimized Neo4j graph traversals with custom Python scripts, cutting query time from **800 ms to 120 ms**.
+      - Designed automated Jenkins pipelines, automating **70% of manual deployment** tasks.
+
+projects:
+  - name: Smartbot AI
+    url: https://github.com/subedikushal/smartbot-node
+    note: Coding challenge winner
+    summary: ISMCTS agent for the imperfect-information card game 29, running 10K+ simulations per move.
+
+  - name: Videolize GenAI
+    url: https://github.com/mnjkhtri/slerp-diffusion
+    note: Hackathon winner
+    summary: Text-to-video pipeline built on diffusion models and SLERP interpolation.
+
+  - name: Image Inpainting
+    url: https://github.com/subedikushal/image-inpainting-major
+    summary: U-Net with partial convolutions for face inpainting, trained on CelebA (PyTorch, Azure).
+
+  - name: IOUMate API
+    url: https://github.com/subedikushal/IOUMate-Beta
+    summary: Django REST backend for a shared IOU ledger, with verification and consistency-focused schemas.
+
+education:
+  - degree: PhD in Computer Science
+    school: Kennesaw State University
+    dates: Jan 2026 – Expected 2030
+  - degree: B.E. in Computer Engineering
+    school: Tribhuvan University · GPA 3.84
+    dates: "2024"
+
+skills:
+  - group: Languages
+    items: Python, Go, C++, SQL, Bash, JavaScript
+  - group: Data
+    items: Kafka, Flink, dbt, StarRocks, Redis Streams, PostgreSQL, Neo4j, Snowflake
+  - group: AI & infra
+    items: PyTorch, LLMs & RAG, reinforcement learning, Docker, GitOps, Jenkins

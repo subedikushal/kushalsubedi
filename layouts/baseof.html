@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $cv := hugo.Data.cv }}
+  <title>{{ if .IsHome }}{{ $cv.name }} · {{ $cv.role }}, {{ index $cv.affiliation 1 }}{{ else }}{{ .Title }} · {{ $cv.name }}{{ end }}</title>
+  <meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ $cv.name }}{{ if not .IsHome }} · {{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $cv.photo | absURL }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004f90'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EKS%3C/text%3E%3C/svg%3E">
+
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+
+  {{ with resources.Get "js/graph.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+
+  {{ if .IsHome }}{{ partial "schema.html" . }}{{ end }}
+</head>
+<body>
+  <canvas id="bg-graph" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="site-name" href="{{ "/" | relURL }}">{{ $cv.name }}</a>
+      <nav aria-label="Main">
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    {{ partial "sidebar.html" . }}
+    <main class="content">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>© {{ now.Year }} {{ $cv.name }}</p>
+  </footer>
+</body>
+</html>

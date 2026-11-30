@@ -1,0 +1,39 @@
+# ksubedi.com.np
+
+Personal website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pages.
+
+## Updating content
+
+| To change | Edit |
+| --- | --- |
+| The "About me" text on the home page | `content/_index.md` |
+| Page titles and the line under them | the `title` and `tagline` at the top of each file in `content/` |
+| Sidebar, publications, projects, experience, education, skills | `data/cv.yaml` |
+| The CV | replace `static/cv.pdf` |
+| Photo | replace `static/profile.jpeg` |
+| Menu | `[[menus.main]]` entries in `hugo.toml` |
+
+Commit and push to `main`; GitHub Actions rebuilds and deploys the site.
+
+## Preview locally
+
+```sh
+brew install hugo   # once
+hugo server         # then open http://localhost:1313
+```
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `layouts/baseof.html` | Shared frame: `<head>`, top menu, sidebar, footer |
+| `layouts/_partials/sidebar.html` | Photo, name, affiliation and profile links |
+| `layouts/home.html`, `page.html` | Home page and plain text pages |
+| `layouts/publications.html`, `projects.html`, `experience.html`, `cv.html` | One template per page |
+| `assets/css/main.css` | Styles (light and dark follow the visitor's system setting) |
+| `assets/js/graph.js` | The slow-moving network in the background (stays still for visitors who turn on reduced motion) |
+| `.github/workflows/hugo.yml` | Build and deploy |
+
+## Credits
+
+Inter font (SIL OFL 1.1). Icons from [Lucide](https://lucide.dev) (ISC), [Simple Icons](https://simpleicons.org) (CC0) and [Font Awesome Free](https://fontawesome.com) (LinkedIn icon, CC BY 4.0).

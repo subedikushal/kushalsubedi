@@ -1,0 +1,17 @@
+{{ $cv := hugo.Data.cv }}
+<aside class="sidebar" aria-label="Profile">
+  {{ with $cv.photo }}<img class="avatar" src="{{ . | relURL }}" alt="Portrait of {{ $cv.name }}" width="160" height="160">{{ end }}
+  <div class="profile">
+    <p class="profile-name">{{ $cv.name }}</p>
+    <p class="profile-role">{{ $cv.role }}</p>
+    <hr>
+    {{ range $cv.affiliation }}<p class="profile-aff">{{ . }}</p>{{ end }}
+    <hr>
+    <ul class="profile-links">
+      {{ range $cv.links }}
+      <li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .label }}</span></a></li>
+      {{ end }}
+      <li><a href="{{ $cv.cv | relURL }}">{{ partial "icon.html" "cv" }}<span>CV (PDF)</span></a></li>
+    </ul>
+  </div>
+</aside>

@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $cv := hugo.Data.cv }}
+{{ $pdf := $cv.cv | relURL }}
+<div class="cv-actions">
+  <a class="btn" href="{{ $pdf }}" download>Download PDF</a>
+  <a class="btn ghost" href="{{ $pdf }}" target="_blank" rel="noopener">Open in new tab</a>
+</div>
+<object class="cv-frame" data="{{ $pdf }}#view=FitH" type="application/pdf" aria-label="CV of {{ $cv.name }}">
+  <p>Your browser can't show the PDF here. <a href="{{ $pdf }}">Download the CV</a> instead.</p>
+</object>
+{{ end }}

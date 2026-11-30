@@ -1,0 +1,16 @@
+{{- $cv := hugo.Data.cv -}}
+{{- $same := slice -}}
+{{- range $cv.links -}}
+  {{- if hasPrefix .url "http" -}}{{- $same = $same | append .url -}}{{- end -}}
+{{- end -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" $cv.name
+  "url" site.BaseURL
+  "image" ($cv.photo | absURL)
+  "jobTitle" "PhD Student in Computer Science"
+  "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Kennesaw State University")
+  "sameAs" $same
+-}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

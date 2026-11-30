@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $cv := hugo.Data.cv }}
+<ul class="entries">
+  {{ range $cv.projects }}
+  <li class="entry">
+    <p class="entry-title"><a href="{{ .url }}" rel="noopener">{{ .name }}</a></p>
+    {{ with .note }}<p class="entry-meta"><strong>{{ . }}</strong></p>{{ end }}
+    <p class="entry-text">{{ .summary }}</p>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
