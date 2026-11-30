@@ -83,19 +83,3 @@ projects:
   - name: IOUMate API
     url: https://github.com/subedikushal/IOUMate-Beta
     summary: Django REST backend for a shared IOU ledger, with verification and consistency-focused schemas.
-
-education:
-  - degree: PhD in Computer Science
-    school: Kennesaw State University
-    dates: Jan 2026 – Expected 2030
-  - degree: B.E. in Computer Engineering
-    school: Tribhuvan University · GPA 3.84
-    dates: "2024"
-
-skills:
-  - group: Languages
-    items: Python, Go, C++, SQL, Bash, JavaScript
-  - group: Data
-    items: Kafka, Flink, dbt, StarRocks, Redis Streams, PostgreSQL, Neo4j, Snowflake
-  - group: AI & infra
-    items: PyTorch, LLMs & RAG, reinforcement learning, Docker, GitOps, Jenkins

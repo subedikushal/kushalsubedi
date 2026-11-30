@@ -121,9 +121,6 @@ h2 + .entries { margin-top: 0; }
 .bullets li::marker { color: var(--muted); }
 .bullets strong { font-weight: 600; }
 
-.skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
-.skills dt { font-weight: 600; }
-.skills dd { margin: 0; }
 
 /* CV page */
 .cv-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
@@ -152,8 +149,6 @@ h2 + .entries { margin-top: 0; }
   .content { padding-top: 1.5rem; }
   h1 { font-size: 2rem; }
   .tagline { font-size: 1.0625rem; }
-  .skills { grid-template-columns: 1fr; gap: 0; }
-  .skills dd { margin-bottom: 0.6rem; }
   .interests { grid-template-columns: 1fr; }
   .cv-frame { height: 70vh; min-height: 24rem; }
 }
