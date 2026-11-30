@@ -27,6 +27,6 @@ enableRobotsTXT = true
   pageRef = "/experience"
   weight = 4
 [[menus.main]]
-  name = "CV"
-  pageRef = "/cv"
+  name = "Resume"
+  pageRef = "/resume"
   weight = 5

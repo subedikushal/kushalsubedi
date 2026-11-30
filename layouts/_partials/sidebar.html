@@ -11,7 +11,7 @@
       {{ range $cv.links }}
       <li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .label }}</span></a></li>
       {{ end }}
-      <li><a href="{{ partial "cv-url.html" . }}">{{ partial "icon.html" "cv" }}<span>CV (PDF)</span></a></li>
+      <li><a href="{{ partial "resume-url.html" . }}">{{ partial "icon.html" "cv" }}<span>Resume (PDF)</span></a></li>
     </ul>
   </div>
 </aside>

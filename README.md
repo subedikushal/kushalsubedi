@@ -9,7 +9,7 @@ Personal website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pa
 | The home page text | `content/_index.md` |
 | Page titles and the line under them | the `title` and `tagline` at the top of each file in `content/` |
 | Sidebar, publications, projects, experience | `data/cv.yaml` |
-| The CV | replace `static/cv.pdf` |
+| The resume | replace `assets/resume.pdf` (also published at `/cv.pdf` for old links) |
 | Photo | replace `static/profile.jpeg` |
 | Menu | `[[menus.main]]` entries in `hugo.toml` |
 
@@ -29,7 +29,7 @@ hugo server         # then open http://localhost:1313
 | `layouts/baseof.html` | Shared frame: `<head>`, top menu, sidebar, footer |
 | `layouts/_partials/sidebar.html` | Photo, name, affiliation and profile links |
 | `layouts/home.html`, `page.html` | Home page and plain text pages |
-| `layouts/publications.html`, `projects.html`, `experience.html`, `cv.html` | One template per page |
+| `layouts/publications.html`, `projects.html`, `experience.html`, `resume.html` | One template per page |
 | `assets/css/main.css` | Styles (light and dark follow the visitor's system setting) |
 | `assets/js/theme.js` | Light/dark toggle (remembers the visitor's choice; otherwise follows their system) |
 | `assets/js/graph.js` | The slow-moving network in the background (stays still for visitors who turn on reduced motion) |

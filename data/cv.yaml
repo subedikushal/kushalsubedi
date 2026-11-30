@@ -10,10 +10,10 @@ affiliation:
   - Kennesaw State University
 location: Kennesaw, GA
 photo: profile.jpeg
-cv: cv.pdf
+resume: resume.pdf   # file in assets/; also published at /cv.pdf for old links
 email: kushalsubedi2@gmail.com
 
-# Sidebar links. icon: one of github, linkedin, googlescholar, mail, cv
+# Sidebar links. icon: one of github, linkedin, googlescholar, mail
 links:
   - label: Email
     url: mailto:kushalsubedi2@gmail.com
