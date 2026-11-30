@@ -8,6 +8,17 @@
   <meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <meta name="color-scheme" content="light dark">
+  <script>
+    /* Apply the saved theme before the page paints, so there is no flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      var d = document.documentElement;
+      if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+      var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      d.setAttribute("data-theme-active", dark ? "dark" : "light");
+    })();
+  </script>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <meta property="og:type" content="profile">
@@ -23,6 +34,9 @@
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
 
+  {{ with resources.Get "js/theme.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
   {{ with resources.Get "js/graph.js" | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
   {{ end }}
@@ -34,12 +48,17 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="site-name" href="{{ "/" | relURL }}">{{ $cv.name }}</a>
-      <nav aria-label="Main">
-        {{ $current := . }}
-        {{ range site.Menus.main }}
-        <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
-        {{ end }}
-      </nav>
+      <div class="topbar-right">
+        <nav aria-label="Main">
+          {{ $current := . }}
+          {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{ end }}
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <span class="icon-moon">{{ partial "icon.html" "moon" }}</span><span class="icon-sun">{{ partial "icon.html" "sun" }}</span>
+        </button>
+      </div>
     </div>
   </header>
 

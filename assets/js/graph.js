@@ -92,4 +92,5 @@
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   reduceMotion.addEventListener?.("change", start);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { readTheme(); draw(); });
+  document.addEventListener("themechange", () => { readTheme(); draw(); });
 })();
