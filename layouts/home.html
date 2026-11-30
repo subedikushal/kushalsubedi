@@ -1,4 +1,14 @@
 {{ define "main" }}
+{{ with .Params.notice }}<p class="notice">{{ . | markdownify }}</p>{{ end }}
 <hr class="rule">
 <div class="prose">{{ .Content }}</div>
+
+{{ with .Params.interests }}
+<h2>Research interests</h2>
+<ul class="interests">
+  {{ range . }}
+  <li><span class="interest-name">{{ .name }}</span><span class="interest-text">{{ .text }}</span></li>
+  {{ end }}
+</ul>
+{{ end }}
 {{ end }}

@@ -94,6 +94,18 @@ h2 { margin: 2.5rem 0 1rem; font-size: 1.375rem; font-weight: 700; padding-botto
 .content > h2:first-of-type { margin-top: 2rem; }
 
 .prose p + p { margin-top: 1.1rem; }
+
+/* Home: notice and research interests */
+.notice {
+  margin-top: 1.5rem; padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+}
+.notice strong { font-weight: 650; }
+.interests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; }
+.interests li { display: flex; flex-direction: column; gap: 0.2rem; padding-left: 0.9rem; border-left: 2px solid var(--rule); }
+.interest-name { font-weight: 650; }
+.interest-text { font-size: 0.9375rem; color: var(--muted); line-height: 1.55; }
 .prose strong { font-weight: 650; }
 
 /* Lists of publications, projects, experience */
@@ -142,5 +154,6 @@ h2 + .entries { margin-top: 0; }
   .tagline { font-size: 1.0625rem; }
   .skills { grid-template-columns: 1fr; gap: 0; }
   .skills dd { margin-bottom: 0.6rem; }
+  .interests { grid-template-columns: 1fr; }
   .cv-frame { height: 70vh; min-height: 24rem; }
 }
