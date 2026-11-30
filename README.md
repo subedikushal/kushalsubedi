@@ -6,7 +6,7 @@ Personal website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pa
 
 | To change | Edit |
 | --- | --- |
-| The "About me" text on the home page | `content/_index.md` |
+| The home page text | `content/_index.md` |
 | Page titles and the line under them | the `title` and `tagline` at the top of each file in `content/` |
 | Sidebar, publications, projects, experience | `data/cv.yaml` |
 | The CV | replace `static/cv.pdf` |

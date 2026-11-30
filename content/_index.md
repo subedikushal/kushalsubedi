@@ -1,5 +1,5 @@
 ---
-title: About me
+title: "Namaste!"
 tagline: PhD student building AI agents for software maintenance, with a background in data engineering and MLOps.
 
 # Highlighted notice at the top of the home page. Delete these lines to hide it.
