@@ -11,12 +11,12 @@ affiliation:
 location: Kennesaw, GA
 photo: profile.jpeg
 resume: resume.pdf   # file in assets/; also published at /cv.pdf for old links
-email: kushalsubedi2@gmail.com
+email: subedikushal@proton.me
 
 # Sidebar links. icon: one of github, linkedin, googlescholar, mail
 links:
   - label: Email
-    url: mailto:kushalsubedi2@gmail.com
+    url: mailto:subedikushal@proton.me
     icon: mail
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=QZrBjiYAAAAJ&hl=en

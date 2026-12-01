@@ -2,7 +2,7 @@
 title: "Namaste!"
 
 # Highlighted notice above Research interests on the home page. Delete these lines to hide it.
-notice: "**Actively looking for internship opportunities for Summer 2027.** Feel free to [get in touch](mailto:kushalsubedi2@gmail.com) or see [my resume](/resume/)."
+notice: "**Actively looking for internship opportunities for Summer 2027.** Feel free to [get in touch](mailto:subedikushal@proton.me) or see [my resume](/resume/)."
 
 interests:
   - name: Automated Software Maintenance
@@ -19,4 +19,4 @@ I am a **PhD student in Computer Science** at Kennesaw State University, where I
 
 Before my PhD, I spent two years in industry. As a **data engineer** at 108 Capital in Singapore, I architected real-time pipelines processing 10+ TB of Solana blockchain data at 50k transactions per second with Kafka and Flink. Before that, as an **MLOps engineer** at TAI in Kathmandu, I built RAG-based document analysis with GPT-4 and automated 70% of manual deployment tasks with Jenkins.
 
-I hold a B.E. in Computer Engineering from Tribhuvan University in Nepal. You can find more about my work in the [publications](/publications/) and [projects](/projects/) sections, and my [resume](/resume/) is available to download. For opportunities or collaborations, feel free to [email me](mailto:kushalsubedi2@gmail.com).
+I hold a B.E. in Computer Engineering from Tribhuvan University in Nepal. You can find more about my work in the [publications](/publications/) and [projects](/projects/) sections, and my [resume](/resume/) is available to download. For opportunities or collaborations, feel free to [email me](mailto:subedikushal@proton.me).
