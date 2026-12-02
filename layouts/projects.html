@@ -6,7 +6,7 @@
     <p class="entry-title"><a href="{{ .url }}" rel="noopener">{{ .name }}</a></p>
     {{ with .note }}<p class="entry-meta"><strong>{{ . }}</strong></p>{{ end }}
     <p class="entry-text">{{ .summary }}</p>
-    {{ if .live }}<p class="entry-links"><a href="{{ .url }}" rel="noopener">Code</a> · <a href="{{ .live }}" rel="noopener">Live app</a></p>{{ end }}
+    <p class="entry-links"><a href="{{ .url }}" rel="noopener">Code</a>{{ with .live }} · <a href="{{ . }}" rel="noopener">Live app</a>{{ end }}</p>
   </li>
   {{ end }}
 </ul>
