@@ -142,6 +142,7 @@ h2 + .entries { margin-top: 0; }
 .entry-meta { font-size: 0.9375rem; margin-top: 0.2rem; }
 .entry-meta strong { font-weight: 600; }
 .entry-text { margin-top: 0.5rem; }
+.entry-links { font-size: 0.9375rem; margin-top: 0.4rem; }
 .bullets { margin: 0.6rem 0 0; padding-left: 1.2rem; }
 .bullets li + li { margin-top: 0.3rem; }
 .bullets li::marker { color: var(--muted); }

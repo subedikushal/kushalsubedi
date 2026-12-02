@@ -66,8 +66,14 @@ experience:
       - Designed automated Jenkins pipelines, automating **70% of manual deployment** tasks.
 
 projects:
+  - name: Jyotish Studio
+    url: https://github.com/subedikushal/jyotish-studio
+    live: https://jyotish-studio-one.vercel.app
+    summary: Open-source Vedic astrology workbench that computes kundalis, dashas and divisional charts in the browser, with an MCP server that lets AI agents read the calculated chart (TypeScript, React).
+
   - name: SplitSquare
     url: https://github.com/subedikushal/splitsquare
+    live: https://split-square.vercel.app
     summary: Installable web app for tracking personal spending and splitting costs with friends, with multi-currency groups, receipt splits and push notifications (Next.js, TypeScript, Postgres).
 
   - name: Smartbot AI
