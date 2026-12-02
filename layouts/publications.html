@@ -1,12 +1,22 @@
 {{ define "main" }}
 {{ $cv := hugo.Data.cv }}
 <ul class="entries">
-  {{ range $cv.publications }}
+  {{ range $i, $p := $cv.publications }}
+  {{ $doiURL := "" }}{{ with $p.doi }}{{ $doiURL = printf "https://doi.org/%s" . }}{{ end }}
+  {{ $link := $p.url | default $doiURL }}
   <li class="entry">
-    <p class="entry-title">{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</p>
-    <p class="entry-meta">{{ .authors | markdownify }}</p>
-    <p class="entry-meta muted">{{ .venue }}, {{ .year }}</p>
-    {{ with .summary }}<p class="entry-text">{{ . }}</p>{{ end }}
+    <p class="entry-title">{{ if $link }}<a href="{{ $link }}" rel="noopener">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</p>
+    <p class="entry-meta">{{ $p.authors | markdownify }}</p>
+    <p class="entry-meta muted">{{ $p.venue }}, {{ $p.year }}{{ with $p.pages }}, pp. {{ . }}{{ end }}</p>
+    {{ with $p.summary }}<p class="entry-text">{{ . }}</p>{{ end }}
+    {{ if or $p.doi $p.bibtex }}
+    <p class="entry-links">
+      {{ with $p.doi }}<a href="{{ $doiURL }}" rel="noopener">DOI: {{ . }}</a>{{ end }}
+      {{ if and $p.doi $p.bibtex }}<span class="muted" aria-hidden="true">·</span>{{ end }}
+      {{ with $p.bibtex }}<button type="button" class="link-btn" data-copy="bib-{{ $i }}">Copy BibTeX</button>{{ end }}
+    </p>
+    {{ with $p.bibtex }}<pre class="bibtex" id="bib-{{ $i }}" hidden>{{ trim . "\n" }}</pre>{{ end }}
+    {{ end }}
   </li>
   {{ end }}
 </ul>

@@ -33,7 +33,20 @@ publications:
     title: "From Smell Detection to Remediation: Operationalizing Expert Software Maintenance Knowledge in AI-Assisted Workflows"
     venue: IEEE International Conference on Software Maintenance and Evolution (ICSME)
     year: 2026
-    url: ""
+    pages: 1290–1295
+    doi: 10.1109/ICSME67971.2026.00155
+    url: ""   # optional; the title links to the DOI when this is empty
+    bibtex: |
+      @inproceedings{subedi2026smell,
+        author    = {Subedi, Kushal},
+        title     = {From Smell Detection to Remediation: Operationalizing Expert Software Maintenance Knowledge in {AI}-Assisted Workflows},
+        booktitle = {2026 IEEE International Conference on Software Maintenance and Evolution (ICSME)},
+        year      = {2026},
+        month     = sep,
+        pages     = {1290--1295},
+        publisher = {IEEE},
+        doi       = {10.1109/ICSME67971.2026.00155}
+      }
 
 experience:
   - org: Kennesaw State University

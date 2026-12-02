@@ -32,6 +32,7 @@ hugo server         # then open http://localhost:1313
 | `layouts/publications.html`, `projects.html`, `experience.html`, `resume.html` | One template per page |
 | `assets/css/main.css` | Styles (light and dark follow the visitor's system setting) |
 | `assets/js/theme.js` | Light/dark toggle (remembers the visitor's choice; otherwise follows their system) |
+| `assets/js/copy.js` | "Copy BibTeX" buttons on the publications page |
 | `assets/js/graph.js` | The slow-moving network in the background (stays still for visitors who turn on reduced motion) |
 | `.github/workflows/hugo.yml` | Build and deploy |
 
