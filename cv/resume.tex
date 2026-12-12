@@ -1,0 +1,303 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=1.0 cm, % separation between body and page edge from the top
+    bottom=1.0 cm, % separation between body and page edge from the bottom
+    left=1.27 cm, % separation between body and page edge from the left
+    right=1.27 cm, % separation between body and page edge from the right
+    footskip=0.5 cm, % separation between body and footer
+    % showframe % for debugging
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Kushal Subedi's CV},
+    pdfauthor={Kushal Subedi},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0cm} % set column seperation
+\makeatletter
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Kushal Subedi - Page \thepage{} of \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{empty} % no page footer on a one-page resume
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\circ$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.05 cm,
+        partopsep=0pt,
+        itemsep=0.08 cm,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.05 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in Feb 2026}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    % \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont Kushal Subedi}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{\hrefWithoutArrow{mailto:subedikushal@proton.me}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}subedikushal@proton.me}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://scholar.google.com/citations?user=QZrBjiYAAAAJ\&hl=en}{\color{black}{\footnotesize\faGraduationCap}\hspace*{0.13cm}Scholar}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://ksubedi.com.np}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}ksubedi.com.np}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/subedikushal/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/subedikushal}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+    \vspace{0.3 cm - 0.3 cm}
+
+    \section{PROFESSIONAL SUMMARY}
+    \begin{onecolentry}
+        PhD student in Computer Science at Kennesaw State University, building LLM-based multi-agent systems that encode expert software engineering knowledge to detect code anti-patterns and automate refactoring. Previously spent 2 years in data engineering and MLOps, building high-throughput streaming pipelines and production LLM systems.
+    \end{onecolentry}
+
+    \section{EDUCATION}
+
+        \begin{twocolentry}{
+        \textit{Marietta, GA}
+
+        \textit{Jan 2026 – Expected 2030}}
+            \textbf{PhD in Computer Science}
+
+            \textit{Kennesaw State University}
+        \end{twocolentry}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+        \textit{Nepal}
+
+        \textit{2024}}
+            \textbf{Bachelor of Computer Engineering \textbar{} \textbf{3.84 GPA}}
+
+            \textit{Tribhuvan University}
+        \end{twocolentry}
+
+    \section{TECHNICAL SKILLS}
+
+        \begin{onecolentry}
+        \begin{highlights}
+        \item \textbf{Languages \& Web:} Python, Go, C++, SQL, Bash, JavaScript \textbar{} Django, FastAPI, Flask
+        \item \textbf{Data \& Databases:} Kafka, Flink, DBT, StarRocks, Redis Streams, PostgreSQL, Neo4j, Snowflake, Vector DBs
+        \item \textbf{AI/Infrastructure:} PyTorch, LLMs (RAG), RL, NLP, CV \textbar{} Docker, GitOps, Jenkins, Coolify, Swiftwave
+        \end{highlights}
+        \end{onecolentry}
+
+    \section{WORK EXPERIENCE}
+
+        \begin{twocolentry}{
+        \textit{Marietta, GA}
+
+        \textit{Jan 2026 – Present}}
+            \textbf{Kennesaw State University}
+
+            \textit{Graduate Research Assistant}
+        \end{twocolentry}
+
+        \vspace{0.15 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Encoding expert software engineering knowledge into AI agents for software maintenance and evolution.
+                \item Designing multi-agent frameworks where expert agents collaborate on anti-pattern detection and refactoring.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.3 cm}
+
+        \begin{twocolentry}{
+        \textit{Singapore}
+
+        \textit{Feb 2025 – Dec 2025}}
+            \textbf{108 Capital Pte. Ltd.}
+
+            \textit{Data Engineer}
+        \end{twocolentry}
+
+        \vspace{0.15 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Architected pipelines processing \textbf{10+ TB} of Solana data at \textbf{50k TPS} with self-hosted Kafka and Flink (exactly-once).
+                \item Engineered historical ingestion with Subsquid and tuned StarRocks OLAP for \textbf{10x faster queries}.
+                \item Built fault-tolerant real-time infrastructure with gRPC and Redis Streams: \textbf{99.99\% uptime}, zero data loss.
+                \item Cut raw block parsing latency by \textbf{75\%} with Benthos transformation layers and custom Go plugins.
+                \item Implemented modular dbt Core pipelines with automated tests, saving \textbf{10+ engineering hours weekly}.
+                \item Cut incident MTTR from \textbf{4 hours to 45 minutes} by managing infrastructure with Docker Swarm and GitOps.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.3 cm}
+
+        \begin{twocolentry}{
+        \textit{Kathmandu, Nepal}
+
+        \textit{Feb 2024 – Feb 2025}}
+            \textbf{TAI Inc.}
+
+            \textit{Associate MLOps Engineer}
+        \end{twocolentry}
+
+        \vspace{0.15 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Engineered RAG-based document relation analyzers with GPT-4, reaching \textbf{85\%+ accuracy} on unstructured text.
+                \item Optimized Neo4j graph traversals with custom Python scripts, cutting query time from \textbf{800ms to 120ms}.
+                \item Designed automated Jenkins pipelines, automating \textbf{70\% of manual deployment} tasks.
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{PUBLICATIONS}
+
+        \begin{onecolentry}
+        \begin{highlights}
+        \item \textbf{K. Subedi}, ``From Smell Detection to Remediation: Operationalizing Expert Software Maintenance Knowledge in AI-Assisted Workflows,'' \textit{IEEE International Conference on Software Maintenance and Evolution (ICSME)}, 2026.
+        \end{highlights}
+        \end{onecolentry}
+
+    \section{PROJECTS}
+
+        \begin{onecolentry}
+        \begin{highlights}
+        \item \textbf{\href{https://github.com/subedikushal/image-inpainting-major}{Image Inpainting}} \textbar{} \textit{PyTorch, Azure} -- U-Net with partial convolutions for face inpainting, trained on \textbf{CelebA}.
+
+        \item \textbf{\href{https://github.com/mnjkhtri/slerp-diffusion}{Videolize GenAI}} \textbar{} \textit{Stable Diffusion} -- \textbf{Hackathon Winner.} Text-to-video via diffusion models and SLERP.
+
+        \item \textbf{\href{https://github.com/subedikushal/IOUMate-Beta}{IOUMate API}} \textbar{} \textit{Django} -- REST backend with consistency-optimized schemas and a verified shared ledger.
+
+        \item \textbf{\href{https://github.com/subedikushal/smartbot-node}{Smartbot AI}} \textbar{} \textit{RL} -- \textbf{SmartBot Coding Challenge Winner.} ISMCTS card-game agent at \textbf{10K+ sims/move}.
+        \end{highlights}
+        \end{onecolentry}
+
+
+\end{document}

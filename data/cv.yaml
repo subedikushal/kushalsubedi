@@ -10,7 +10,7 @@ affiliation:
   - Kennesaw State University
 location: Kennesaw, GA
 photo: profile.jpeg
-resume: resume.pdf   # file in assets/; also published at /cv.pdf for old links
+resume: resume.pdf   # file in assets/, compiled from cv/resume.tex by cv/build.sh; also published at /cv.pdf for old links
 email: subedikushal@proton.me
 
 # Sidebar links. icon: one of github, linkedin, googlescholar, mail
