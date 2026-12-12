@@ -1,14 +1,14 @@
-{{- $cv := hugo.Data.cv -}}
+{{- $profile := hugo.Data.profile -}}
 {{- $same := slice -}}
-{{- range $cv.links -}}
+{{- range $profile.links -}}
   {{- if hasPrefix .url "http" -}}{{- $same = $same | append .url -}}{{- end -}}
 {{- end -}}
 {{- $person := dict
   "@context" "https://schema.org"
   "@type" "Person"
-  "name" $cv.name
+  "name" $profile.name
   "url" site.BaseURL
-  "image" ($cv.photo | absURL)
+  "image" ($profile.photo | absURL)
   "jobTitle" "PhD Student in Computer Science"
   "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Kennesaw State University")
   "sameAs" $same

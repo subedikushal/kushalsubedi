@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{ $cv := hugo.Data.cv }}
+{{ $profile := hugo.Data.profile }}
 <ul class="entries">
-  {{ range $cv.experience }}
+  {{ range $profile.experience }}
   <li class="entry">
     <p class="entry-title">{{ .role }}</p>
     <p class="entry-meta"><strong>{{ .org }}</strong>, {{ .location }} <span class="muted">· {{ .dates }}</span></p>

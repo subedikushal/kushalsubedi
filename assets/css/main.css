@@ -158,14 +158,14 @@ h2 + .entries { margin-top: 0; }
 .bullets strong { font-weight: 600; }
 
 
-/* CV page */
-.cv-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+/* Resume page */
+.resume-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 .btn {
   display: inline-block; padding: 0.45rem 1rem; border-radius: 4px; font-size: 0.9375rem; font-weight: 500;
   background: var(--accent); color: var(--bg); text-decoration: none; border: 1px solid var(--accent);
 }
 .btn.ghost { background: transparent; color: var(--accent); }
-.cv-frame { display: block; width: 100%; height: 80vh; min-height: 36rem; margin-top: 1.25rem; border: 1px solid var(--rule); }
+.resume-frame { display: block; width: 100%; height: 80vh; min-height: 36rem; margin-top: 1.25rem; border: 1px solid var(--rule); }
 
 .site-footer { border-top: 1px solid var(--rule); }
 .site-footer p { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.5rem; font-size: 0.875rem; color: var(--muted); }
@@ -187,5 +187,5 @@ h2 + .entries { margin-top: 0; }
   h1 { font-size: 2rem; }
   .tagline { font-size: 1.0625rem; }
   .interests { grid-template-columns: 1fr; }
-  .cv-frame { height: 70vh; min-height: 24rem; }
+  .resume-frame { height: 70vh; min-height: 24rem; }
 }

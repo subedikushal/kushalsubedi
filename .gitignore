@@ -2,12 +2,12 @@ public/
 resources/_gen/
 .hugo_build.lock
 
-# LaTeX build side files (only cv/resume.tex and assets/resume.pdf are tracked)
-cv/build/
-cv/*.aux
-cv/*.log
-cv/*.out
-cv/*.fls
-cv/*.fdb_latexmk
-cv/*.synctex.gz
-cv/*.pdf
+# LaTeX build side files (only resume/resume.tex and assets/resume.pdf are tracked)
+resume/build/
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.fls
+resume/*.fdb_latexmk
+resume/*.synctex.gz
+resume/*.pdf

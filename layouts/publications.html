@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{ $cv := hugo.Data.cv }}
+{{ $profile := hugo.Data.profile }}
 <ul class="entries">
-  {{ range $i, $p := $cv.publications }}
+  {{ range $i, $p := $profile.publications }}
   {{ $doiURL := "" }}{{ with $p.doi }}{{ $doiURL = printf "https://doi.org/%s" . }}{{ end }}
   {{ $link := $p.url | default $doiURL }}
   <li class="entry">

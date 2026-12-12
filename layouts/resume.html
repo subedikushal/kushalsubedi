@@ -1,11 +1,11 @@
 {{ define "main" }}
-{{ $cv := hugo.Data.cv }}
+{{ $profile := hugo.Data.profile }}
 {{ $pdf := partial "resume-url.html" . }}
-<div class="cv-actions">
+<div class="resume-actions">
   <a class="btn" href="{{ $pdf }}" download="Kushal-Subedi-Resume.pdf">Download PDF</a>
   <a class="btn ghost" href="{{ $pdf }}" target="_blank" rel="noopener">Open in new tab</a>
 </div>
-<object class="cv-frame" data="{{ $pdf }}#view=FitH" type="application/pdf" aria-label="Resume of {{ $cv.name }}">
+<object class="resume-frame" data="{{ $pdf }}#view=FitH" type="application/pdf" aria-label="Resume of {{ $profile.name }}">
   <p>Your browser can't show the PDF here. <a href="{{ $pdf }}">Download the resume</a> instead.</p>
 </object>
 {{ end }}

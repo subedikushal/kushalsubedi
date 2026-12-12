@@ -3,7 +3,7 @@
   links keep working, and returns the link with a short content hash
   (resume.pdf?v=...) so caches like Cloudflare never serve an old copy.
 */ -}}
-{{- with resources.Get hugo.Data.cv.resume -}}
+{{- with resources.Get hugo.Data.profile.resume -}}
   {{- $old := resources.Copy "cv.pdf" . -}}
   {{- $old.Publish -}}
   {{- printf "%s?v=%s" .RelPermalink (substr (.Content | md5) 0 8) -}}

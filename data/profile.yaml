@@ -10,7 +10,7 @@ affiliation:
   - Kennesaw State University
 location: Kennesaw, GA
 photo: profile.jpeg
-resume: resume.pdf   # file in assets/, compiled from cv/resume.tex by cv/build.sh; also published at /cv.pdf for old links
+resume: resume.pdf   # file in assets/, compiled from resume/resume.tex by resume/build.sh; also published at /cv.pdf for old links
 email: subedikushal@proton.me
 
 # Sidebar links. icon: one of github, linkedin, googlescholar, mail
@@ -91,7 +91,7 @@ projects:
 
   - name: Smartbot AI
     url: https://github.com/subedikushal/smartbot-node
-    note: Coding challenge winner
+    note: SmartBot Coding Challenge winner
     summary: ISMCTS agent for the imperfect-information card game 29, running 10K+ simulations per move.
 
   - name: Videolize GenAI

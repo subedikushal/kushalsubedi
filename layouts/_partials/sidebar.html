@@ -1,17 +1,17 @@
-{{ $cv := hugo.Data.cv }}
+{{ $profile := hugo.Data.profile }}
 <aside class="sidebar" aria-label="Profile">
-  {{ with $cv.photo }}<img class="avatar" src="{{ . | relURL }}" alt="Portrait of {{ $cv.name }}" width="160" height="160">{{ end }}
+  {{ with $profile.photo }}<img class="avatar" src="{{ . | relURL }}" alt="Portrait of {{ $profile.name }}" width="160" height="160">{{ end }}
   <div class="profile">
-    <p class="profile-name">{{ $cv.name }}</p>
-    <p class="profile-role">{{ $cv.role }}</p>
+    <p class="profile-name">{{ $profile.name }}</p>
+    <p class="profile-role">{{ $profile.role }}</p>
     <hr>
-    {{ range $cv.affiliation }}<p class="profile-aff">{{ . }}</p>{{ end }}
+    {{ range $profile.affiliation }}<p class="profile-aff">{{ . }}</p>{{ end }}
     <hr>
     <ul class="profile-links">
-      {{ range $cv.links }}
+      {{ range $profile.links }}
       <li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .label }}</span></a></li>
       {{ end }}
-      <li><a href="{{ partial "resume-url.html" . }}">{{ partial "icon.html" "cv" }}<span>Resume (PDF)</span></a></li>
+      <li><a href="{{ partial "resume-url.html" . }}">{{ partial "icon.html" "resume" }}<span>Resume (PDF)</span></a></li>
     </ul>
   </div>
 </aside>

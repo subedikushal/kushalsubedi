@@ -8,8 +8,8 @@ Personal website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pa
 | --- | --- |
 | The home page text | `content/_index.md` |
 | Page titles and the line under them | the `title` and `tagline` at the top of each file in `content/` |
-| Sidebar, publications, projects, experience | `data/cv.yaml` |
-| The resume | edit `cv/resume.tex`, then run `cv/build.sh` (needs a LaTeX install with `latexmk`). It compiles the CV and copies the PDF to `assets/resume.pdf`, which the site serves at `/resume.pdf` and `/cv.pdf`. Commit `cv/resume.tex` and `assets/resume.pdf`; build side files stay in the ignored `cv/build/`. |
+| Sidebar, publications, projects, experience | `data/profile.yaml` |
+| The resume | edit `resume/resume.tex`, then run `resume/build.sh` (needs a LaTeX install with `latexmk`). It compiles the resume and copies the PDF to `assets/resume.pdf`, which the site serves at `/resume.pdf` (old `/cv.pdf` and `/cv/` links still work). Commit `resume/resume.tex` and `assets/resume.pdf`; build side files stay in the ignored `resume/build/`. Keep its projects the same as `projects` in `data/profile.yaml`. |
 | Photo | replace `static/profile.jpeg` |
 | Menu | `[[menus.main]]` entries in `hugo.toml` |
 
@@ -34,7 +34,7 @@ hugo server         # then open http://localhost:1313
 | `assets/js/theme.js` | Light/dark toggle (remembers the visitor's choice; otherwise follows their system) |
 | `assets/js/copy.js` | "Copy BibTeX" buttons on the publications page |
 | `assets/js/graph.js` | The slow-moving network in the background (stays still for visitors who turn on reduced motion) |
-| `cv/resume.tex`, `cv/build.sh` | Resume source and the script that compiles it into `assets/resume.pdf` |
+| `resume/resume.tex`, `resume/build.sh` | Resume source and the script that compiles it into `assets/resume.pdf` |
 | `.github/workflows/hugo.yml` | Build and deploy |
 
 ## Credits
