@@ -84,10 +84,19 @@ projects:
     live: https://jyotish-studio-one.vercel.app
     summary: Open-source Vedic astrology workbench that computes kundalis, dashas and divisional charts in the browser, with an MCP server that lets AI agents read the calculated chart (TypeScript, React).
 
+  - name: TurnTable
+    url: https://github.com/subedikushal/TurnTable
+    live: https://turntable-web.vercel.app
+    summary: Open-source app for shared households that rotates chores, handles turn swaps, splits expenses four ways and suggests the fewest payments to settle up, with a REST API, a background worker and an installable web app (NestJS, Next.js, Postgres).
+
   - name: SplitSquare
     url: https://github.com/subedikushal/splitsquare
     live: https://split-square.vercel.app
     summary: Installable web app for tracking personal spending and splitting costs with friends, with multi-currency groups, receipt splits and push notifications (Next.js, TypeScript, Postgres).
+
+  - name: Writing Editor MCP
+    url: https://github.com/subedikushal/writing-editor-mcp
+    summary: MCP server, published on PyPI, that guides AI assistants editing research and technical writing, then checks the edit kept every number, citation and link from the original (Python).
 
   - name: Smartbot AI
     url: https://github.com/subedikushal/smartbot-node
@@ -102,7 +111,3 @@ projects:
   - name: Image Inpainting
     url: https://github.com/subedikushal/image-inpainting-major
     summary: U-Net with partial convolutions for face inpainting, trained on CelebA (PyTorch, Azure).
-
-  - name: IOUMate API
-    url: https://github.com/subedikushal/IOUMate-Beta
-    summary: Django REST backend for a shared IOU ledger, with verification and consistency-focused schemas.
