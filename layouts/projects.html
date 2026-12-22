@@ -3,10 +3,10 @@
 <ul class="entries">
   {{ range $profile.projects }}
   <li class="entry">
-    <p class="entry-title"><a href="{{ .url }}" rel="noopener">{{ .name }}</a></p>
+    <p class="entry-title"><a href="{{ .url | default .live }}" rel="noopener">{{ .name }}</a></p>
     {{ with .note }}<p class="entry-meta"><strong>{{ . }}</strong></p>{{ end }}
     <p class="entry-text">{{ .summary }}</p>
-    <p class="entry-links"><a href="{{ .url }}" rel="noopener">Code</a>{{ with .live }} · <a href="{{ . }}" rel="noopener">Live app</a>{{ end }}</p>
+    <p class="entry-links">{{ with .url }}<a href="{{ . }}" rel="noopener">Code</a>{{ end }}{{ if and .url .live }} · {{ end }}{{ with .live }}<a href="{{ . }}" rel="noopener">Live app</a>{{ end }}</p>
   </li>
   {{ end }}
 </ul>
