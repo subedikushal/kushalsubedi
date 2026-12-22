@@ -54,19 +54,20 @@ experience:
     location: Georgia, United States
     dates: Jan 2026 – Present
     points:
-      - Researching how expert software engineering knowledge can be encoded into AI agents for software maintenance and evolution.
-      - Designing multi-agent frameworks in which expert agents collaborate on code anti-pattern detection and automated refactoring.
+      - Encode expert software engineering knowledge into LLM agents that detect code anti-patterns and refactor them.
+      - Design multi-agent frameworks in which specialist agents collaborate on smell detection and remediation.
+      - Published this work as a sole-author paper at **IEEE ICSME 2026**.
 
   - org: 108 Capital Pte. Ltd.
     role: Data Engineer
     location: Singapore
     dates: Feb 2025 – Dec 2025
     points:
-      - Architected pipelines processing **10+ TB** of Solana blockchain data at **50k TPS** with self-hosted Kafka and Flink and exactly-once semantics.
-      - Engineered historical ingestion with Subsquid and tuned StarRocks OLAP for **10x faster queries**.
-      - Built fault-tolerant real-time infrastructure with gRPC and Redis Streams, with **99.99% uptime** and zero data loss.
+      - Architected exactly-once Kafka and Flink streaming pipelines for **10+ TB** of Solana data at **50k TPS**.
+      - "Built fault-tolerant real-time ingestion with gRPC and Redis Streams: **99.99% uptime**, zero data loss."
+      - Made analytical queries **10x faster** by tuning StarRocks OLAP, and built historical ingestion with Subsquid.
       - Cut raw block parsing latency by **75%** with Benthos transformation layers and custom Go plugins.
-      - Implemented modular dbt Core pipelines with automated tests, saving **10+ engineering hours weekly**.
+      - Saved **10+ engineering hours a week** by building modular, tested dbt Core pipelines.
       - Cut incident MTTR from **4 hours to 45 minutes** by managing infrastructure with Docker Swarm and GitOps.
 
   - org: TAI Inc.
@@ -74,9 +75,9 @@ experience:
     location: Kathmandu, Nepal
     dates: Feb 2024 – Feb 2025
     points:
-      - Engineered RAG-based document relation analyzers with GPT-4, reaching **85%+ accuracy** on unstructured text.
-      - Optimized Neo4j graph traversals with custom Python scripts, cutting query time from **800 ms to 120 ms**.
-      - Designed automated Jenkins pipelines, automating **70% of manual deployment** tasks.
+      - Built RAG-based document relation analyzers on GPT-4 that reached **85%+ accuracy** on unstructured text.
+      - Cut Neo4j graph query time from **800 ms to 120 ms** by optimizing traversals with custom Python scripts.
+      - Automated **70% of manual deployment tasks** by designing Jenkins CI/CD pipelines.
 
 projects:
   - name: Jyotish Studio
