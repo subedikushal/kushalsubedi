@@ -6,6 +6,7 @@
     <p class="profile-role">{{ $profile.role }}</p>
     <hr>
     {{ range $profile.affiliation }}<p class="profile-aff">{{ . }}</p>{{ end }}
+    {{ with $profile.location }}<p class="profile-aff">{{ . }}</p>{{ end }}
     <hr>
     <ul class="profile-links">
       {{ range $profile.links }}
