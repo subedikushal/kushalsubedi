@@ -84,11 +84,6 @@ projects:
     live: https://jyotish-studio-one.vercel.app
     summary: Open-source Vedic astrology workbench that computes kundalis, dashas and divisional charts in the browser, with an MCP server that lets AI agents read the calculated chart (TypeScript, React).
 
-  - name: TurnTable
-    url: https://github.com/subedikushal/TurnTable
-    live: https://turntable-web.vercel.app
-    summary: Open-source app for shared households that rotates chores, handles turn swaps, splits expenses four ways and suggests the fewest payments to settle up, with a REST API, a background worker and an installable web app (NestJS, Next.js, Postgres).
-
   - name: SplitSquare
     url: https://github.com/subedikushal/splitsquare
     live: https://split-square.vercel.app
