@@ -81,6 +81,7 @@ experience:
 
 projects:
   - name: Bagh-Chal RL Study
+    url: https://github.com/subedikushal/bagh-chal-study
     live: https://bagh-chal-rho.vercel.app
     summary: Study with Manoj Adhikari of PPO, A2C, AlphaZero and MuZero on the Nepali board game Bagh-Chal, each trained with and without an exact endgame solver of 705 million positions. With the solver, every algorithm rated higher as both goat and tiger. The trained networks play in a browser game (Python, PyTorch, C++, TypeScript).
 
