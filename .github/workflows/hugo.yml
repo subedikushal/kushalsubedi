@@ -39,7 +39,8 @@ jobs:
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Use baseURL from hugo.toml (https). GitHub reports http because Cloudflare, not GitHub, serves the HTTPS certificate.
+        run: hugo --gc --minify
       - name: Upload
         uses: actions/upload-pages-artifact@v3
         with:
