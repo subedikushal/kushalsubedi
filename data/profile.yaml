@@ -8,7 +8,7 @@ role: PhD Student
 affiliation:
   - Computer Science
   - Kennesaw State University
-location: Kennesaw, GA
+location: Georgia, United States
 photo: profile.jpeg
 resume: resume.pdf   # file in assets/, compiled from resume/resume.tex by resume/build.sh; also published at /cv.pdf for old links
 email: subedikushal@proton.me
