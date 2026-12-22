@@ -18,6 +18,7 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{needspace} % keeps each project's heading with its bullets
 \input{glyphtounicode}
 
 \hypersetup{pdftitle={Kushal Subedi's Resume}, pdfauthor={Kushal Subedi}}
@@ -86,7 +87,7 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
+    \needspace{5\baselineskip}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
@@ -177,18 +178,45 @@
 \section{Projects}
     \resumeSubHeadingListStart\vspace{-2pt}
       \resumeProjectHeading
-          {\textbf{Jyotish Studio} $|$ \emph{TypeScript, React} -- Vedic astrology workbench with an MCP server for AI agents}{\small\href{https://github.com/subedikushal/jyotish-studio}{\underline{Code}} $|$ \href{https://jyotish-studio-one.vercel.app}{\underline{Live}}}
+          {\textbf{Jyotish Studio} $|$ \emph{TypeScript, React, MCP}}{\small\href{https://github.com/subedikushal/jyotish-studio}{\underline{Code}} $|$ \href{https://jyotish-studio-one.vercel.app}{\underline{Live}}}
+          \resumeItemListStart
+            \resumeItem{Built an in-browser engine for 23 divisional charts and 49 dasha systems, checked against Swiss Ephemeris}
+            \resumeItem{Gave AI agents the calculations through an MCP server with 17 read-only tools that return facts, not readings}
+            \resumeItem{Generates a printable Nepali birth chart (cheena) in Devanagari, with dates in A.D. and Bikram Sambat}
+          \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{SplitSquare} $|$ \emph{Next.js, Postgres} -- Installable app for tracking spending and splitting costs with friends}{\small\href{https://github.com/subedikushal/splitsquare}{\underline{Code}} $|$ \href{https://split-square.vercel.app}{\underline{Live}}}
+          {\textbf{SplitSquare} $|$ \emph{Next.js, TypeScript, Postgres}}{\small\href{https://github.com/subedikushal/splitsquare}{\underline{Code}} $|$ \href{https://split-square.vercel.app}{\underline{Live}}}
+          \resumeItemListStart
+            \resumeItem{Built an installable web app for personal and group expenses, with Clerk sign-in and Drizzle ORM on Neon}
+            \resumeItem{Supports equal, share, exact and receipt-item splits in any currency, settled with the fewest payments}
+            \resumeItem{Sends push notifications on group changes and creates repeating entries with a daily Vercel Cron job}
+          \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Writing Editor MCP} $|$ \emph{Python} -- MCP server on PyPI that checks AI edits keep every number and citation}{\small\href{https://github.com/subedikushal/writing-editor-mcp}{\underline{Code}}}
+          {\textbf{Writing Editor MCP} $|$ \emph{Python, MCP}}{\small\href{https://github.com/subedikushal/writing-editor-mcp}{\underline{Code}} $|$ \href{https://pypi.org/project/writing-editor-mcp/}{\underline{PyPI}}}
+          \resumeItemListStart
+            \resumeItem{Built an MCP server that guides AI assistants in editing research papers and technical documentation}
+            \resumeItem{Checks each edit against the original for changed numbers, citations, links, quotations and LaTeX references}
+            \resumeItem{Flags added or dropped qualifiers that change a claim's strength; runs locally with no API key}
+          \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Smartbot AI} $|$ \emph{RL} -- \textbf{SmartBot Coding Challenge Winner.} ISMCTS agent, \textbf{10K+ sims/move}}{\small\href{https://github.com/subedikushal/smartbot-node}{\underline{Code}}}
+          {\textbf{Smartbot AI} $|$ \emph{JavaScript, Node.js, Docker}}{\small\href{https://github.com/subedikushal/smartbot-node}{\underline{Code}}}
+          \resumeItemListStart
+            \resumeItem{\textbf{SmartBot Coding Challenge Winner} with an agent that bids, picks trumps and plays the card game 29}
+            \resumeItem{Chose moves with ISMCTS over sampled deals of the hidden cards, at \textbf{10K+ simulations per move}}
+          \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Videolize GenAI} $|$ \emph{Stable Diffusion} -- \textbf{Hackathon Winner.} Text-to-video via diffusion models and SLERP}{\small\href{https://github.com/mnjkhtri/slerp-diffusion}{\underline{Code}}}
+          {\textbf{Videolize GenAI} $|$ \emph{Python, Stable Diffusion}}{\small\href{https://github.com/mnjkhtri/slerp-diffusion}{\underline{Code}}}
+          \resumeItemListStart
+            \resumeItem{\textbf{Hackathon Winner.} Generated video from text scene prompts by SLERP between Stable Diffusion latents}
+            \resumeItem{Interpolated frames for smooth 24 FPS playback and added audio tracks generated from text descriptions}
+          \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Image Inpainting} $|$ \emph{PyTorch, Azure} -- U-Net with partial convolutions for face inpainting, trained on CelebA}{\small\href{https://github.com/subedikushal/image-inpainting-major}{\underline{Code}}}
-    \resumeSubHeadingListEnd\vspace{-4pt}
+          {\textbf{Image Inpainting} $|$ \emph{PyTorch, FastAPI, Azure}}{\small\href{https://github.com/subedikushal/image-inpainting-major}{\underline{Code}}}
+          \resumeItemListStart
+            \resumeItem{Trained a U-Net with partial convolutions on CelebA to fill missing regions of face images}
+            \resumeItem{Combined pixel, perceptual, style and total-variation losses, and served the model through a FastAPI backend}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd\vspace{-8pt}
 
 
 %-----------PROGRAMMING SKILLS-----------
