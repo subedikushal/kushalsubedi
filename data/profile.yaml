@@ -47,6 +47,11 @@ publications:
         publisher = {IEEE},
         doi       = {10.1109/ICSME67971.2026.00155}
       }
+  - authors: "**K. Subedi**"
+    title: "ReproPreflight: Evidence-Backed Diagnosis of Missing Prerequisites in Linux Kernel Bug Reproduction"
+    venue: Poster, C-Day Computing Showcase, Kennesaw State University
+    year: 2026
+    url: https://digitalcommons.kennesaw.edu/cday/Fall_2026/PhD_Research/9
 
 experience:
   - org: Kennesaw State University
